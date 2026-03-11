@@ -1,0 +1,32 @@
+How to use it
+1) Basic (prepare + train only)
+& "C:\Users\Jason\Desktop\TradingBot\Scripts\run_training_cycle.ps1"
+
+2) Force retrain even if nothing changed
+& "C:\Users\Jason\Desktop\TradingBot\Scripts\run_training_cycle.ps1" -Force
+
+3) Include PnL-based threshold optimization (per symbol)
+& "C:\Users\Jason\Desktop\TradingBot\Scripts\run_training_cycle.ps1" -OptimizeThresholds
+
+
+(Uses optimize_thresholds_pnl.py. Saves Models\<SYMBOL>\thresholds.json and threshold_opt_<metric>.csv.)
+
+4) Also update _default model
+
+Use the best performer by your sort metric (default Sharpe) if -OptimizeThresholds is on:
+
+& "C:\Users\Jason\Desktop\TradingBot\Scripts\run_training_cycle.ps1" -OptimizeThresholds -UpdateDefault
+
+
+Or copy from a fixed symbol (e.g., ES) if you prefer:
+
+& "C:\Users\Jason\Desktop\TradingBot\Scripts\run_training_cycle.ps1" -UpdateDefault -DefaultSourceSymbol ES
+
+5) Customize money mechanics
+& "C:\Users\Jason\Desktop\TradingBot\Scripts\run_training_cycle.ps1" `
+  -OptimizeThresholds `
+  -SlippagePoints 0.25 -Commission 4 `
+  -DollarPerPoint @{NQ=20;ES=50;GC=10;CL=10}
+
+6) Normalize features during prep (optional)
+& "C:\Users\Jason\Desktop\TradingBot\Scripts\run_training_cycle.ps1" -Normalize
